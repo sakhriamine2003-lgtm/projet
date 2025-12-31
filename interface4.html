@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+<div class="bg-white p-8 rounded-xl shadow-md max-w-4xl mx-auto">
+
+
+  <h2 class="text-2xl font-semibold text-center mb-8">
+    Mes Statistiques
+  </h2>
+
+ 
+  <div class="grid grid-cols-2 gap-6 mb-10 place-items-center">
+
+   
+    <div class="bg-blue-500 text-white rounded-xl p-4 w-64 text-center shadow">
+      <p class="text-sm">Taux d’absence</p>
+      <p id="tabsence" class="text-xl font-bold mt-1">20%</p>
+    </div>
+
+   
+    <div class="bg-blue-500 text-white rounded-xl p-4 w-64 text-center shadow">
+      <p class="text-sm">Taux de retard</p>
+      <p id="tretard" class="text-xl font-bold mt-1">15%</p>
+    </div>
+
+    
+    <div class="bg-blue-500 text-white rounded-xl p-4 w-64 text-center shadow">
+      <p class="text-sm">Jours présents</p>
+      <p id="jours" class="text-xl font-bold mt-1">13</p>
+    </div>
+
+   
+    <div class="bg-blue-500 text-white rounded-xl p-4 w-64 text-center shadow">
+      <p class="text-sm">Heure moyenne d’arrivée en retard</p>
+      <p id="moyenneH" class="text-xl font-bold mt-1">09:13</p>
+    </div>
+
+  </div>
+
+  
+  <div id="Chart" class=" w-3xl h-64 bg-gray-100 rounded-lg flex items-center justify-self-center text-xs">
+     <canvas id="myChart" width="400" height="200"></canvas>
+  </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // chert 
+const ctx = document.getElementById('myChart');
+
+const data = {
+  labels: ['taux absences', 'taux de retard', 'taux de présence'],
+  datasets: [{
+    label: 'Mes Statistiques',
+    data: [25, 25, 50],
+    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+    borderColor: 'rgb(54, 162, 235)',
+    borderWidth: 1,
+    barThickness: 40, 
+  }]
+};
+
+const config = {
+  type: 'bar',
+  data: data,
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true
+      }
+    }
+  }
+};
+new Chart(ctx, config);
+
+
+
+let tauxabs = document.getElementById("tabsence")
+let tauxreta = document.getElementById("tretard")
+let nombrejrs = document.getElementById("jours")
+
+
+
+
+
+function tauxAbsence(){
+
+}
+
+function tauxRetard(){
+
+}
+
+function jourspresents(){
+
+}
+
+function moyenneHeure(){
+
+}
+</script>
+</body>
+</html>
